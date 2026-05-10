@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fraud Detection Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            AI Shield
+        </div>
+
+        <ul class="menu">
+            <li><a href="#">🏠 Dashboard</a></li>
+            <li><a href="#">📊 Fraud Analytics</a></li>
+            <li><a href="#">⚡ Live Monitoring</a></li>
+            <li><a href="#">📁 Reports</a></li>
+            <li><a href="#">🧠 AI Insights</a></li>
+            <li><a href="#">⚙ Settings</a></li>
+            <li><a href="#">🚪 Logout</a></li>
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOP BAR -->
+
+        <div class="top-bar">
+
+            <h1>AI Fraud Detection Dashboard</h1>
+
+            <button class="theme-btn" onclick="toggleTheme()">
+                Toggle Theme
+            </button>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Total Transactions</h2>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="card fraud-card">
+                <h2>Fraud Transactions</h2>
+                <p>{{ fraud }}</p>
+            </div>
+
+            <div class="card safe-card">
+                <h2>Safe Transactions</h2>
+                <p>{{ safe }}</p>
+            </div>
+
+            <div class="card warning-card">
+                <h2>Fraud Percentage</h2>
+                <p>{{ fraud_percentage }}%</p>
+            </div>
+
+        </div>
+
+        <!-- RISK BOX -->
+
+        <div class="risk-box">
+
+            <h2>Current System Risk Level</h2>
+
+            <div class="risk-level">
+                {{ risk }}
+            </div>
+
+        </div>
+
+        <!-- AI PROBABILITY -->
+
+        <div class="probability-box">
+
+            <h2>AI Fraud Probability Meter</h2>
+
+            <div class="progress-container">
+                <div class="progress-bar"
+                     style="width: {{ fraud_percentage }}%">
+                    {{ fraud_percentage }}%
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CHARTS -->
+
+        <div class="chart-container">
+
+            <div class="chart-card">
+                <h2>Fraud vs Safe Transactions</h2>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Fraud Analytics</h2>
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <div class="chart-card large-chart">
+                <h2>Live Fraud Trend</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- ALERT BOX -->
+
+        <div class="alert-box">
+            <h2>⚠ AI Security Alerts</h2>
+
+            <ul>
+                <li>Multiple suspicious transactions detected</li>
+                <li>High-risk payment activity found</li>
+                <li>Foreign transaction attempts blocked</li>
+            </ul>
+        </div>
+
+        <!-- UPLOAD -->
+
+        <div class="upload-box">
+
+            <h2>Upload Transaction CSV</h2>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file" name="file">
+
+                <br>
+
+                <button class="upload-btn" type="submit">
+                    Analyze Transactions
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    /* PIE CHART */
+
+    const pieCtx = document.getElementById('pieChart');
+
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Fraud', 'Safe'],
+            datasets: [{
+                data: [{{ fraud }}, {{ safe }}],
+                backgroundColor: ['#ef4444', '#22c55e']
+            }]
+        }
+    });
+
+    /* BAR CHART */
+
+    const barCtx = document.getElementById('barChart');
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Fraud', 'Safe'],
+            datasets: [{
+                label: 'Transactions',
+                data: [{{ fraud }}, {{ safe }}],
+                backgroundColor: ['#ef4444', '#3b82f6']
+            }]
+        }
+    });
+
+    /* LINE CHART */
+
+    const lineCtx = document.getElementById('lineChart');
+
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            datasets: [{
+                label: 'Fraud Trend',
+                data: [2, 5, 3, 8, 4, 7],
+                borderColor: '#38bdf8',
+                tension: 0.4,
+                fill: true,
+                backgroundColor: 'rgba(56,189,248,0.2)'
+            }]
+        }
+    });
+
+    /* THEME */
+
+    function toggleTheme(){
+        document.body.classList.toggle('light-mode');
+    }
+
+    /* ALERT */
+
+    setTimeout(() => {
+
+        Swal.fire({
+            title: 'Fraud Alert!',
+            text: 'Suspicious transaction detected.',
+            icon: 'warning',
+            confirmButtonText: 'OK'
+        });
+
+    }, 3000);
+
+</script>
+
+</body>
+</html>
